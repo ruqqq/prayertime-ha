@@ -80,7 +80,23 @@ jobs:
       contents: read
       packages: write
     steps:
-      - uses: home-assistant/builder/actions/publish-multi-arch-manifest@7412f0023ea9b6e58e8bb5059f1660f51376f49a # 2026.09.0
+      - name: Publish
+        id: publish
+        continue-on-error: true
+        uses: home-assistant/builder/actions/publish-multi-arch-manifest@7412f0023ea9b6e58e8bb5059f1660f51376f49a # 2026.09.0
+        with:
+          architectures: ${{ needs.init.outputs.architectures }}
+          image-name: prayertime-ha
+          image-tags: |
+            ${{ needs.init.outputs.version }}
+            latest
+          skip-existing: ${{ needs.init.outputs.version }}
+          cosign: "false"
+          container-registry-password: ${{ secrets.GITHUB_TOKEN }}
+      # ghcr.io can reject the first push to a new package while it is being created
+      - name: Retry publish
+        if: steps.publish.outcome == 'failure'
+        uses: home-assistant/builder/actions/publish-multi-arch-manifest@7412f0023ea9b6e58e8bb5059f1660f51376f49a # 2026.09.0
         with:
           architectures: ${{ needs.init.outputs.architectures }}
           image-name: prayertime-ha
