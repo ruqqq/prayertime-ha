@@ -9,8 +9,12 @@ is_reminder: false
 ```
 
 ## Developer
-### Build
-1. Install golang
-2. Run `make.sh`
-3. Copy `config.json`, `Dockerfile`, `run.sh`, `prayertime_ha` to `/addons/prayertime-ha`
-4. Load addon and build
+### Install
+Supports `aarch64` and `amd64`. Home Assistant builds the image on the device, so nothing needs to be published.
+1. Copy `config.json`, `Dockerfile`, `run.sh`, `go.mod`, `go.sum` and all `*.go` files to `/addons/prayertime-ha`
+2. In Home Assistant, check for updates in the app store, then install or update PrayerTime HA
+
+### Test build
+Run `make.sh` (needs Docker).
+
+When you change the code, bump `version` in `config.json` so Home Assistant offers the update.
