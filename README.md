@@ -8,13 +8,13 @@ prayer_name: Syuruk
 is_reminder: false
 ```
 
-## Developer
-### Install
-Supports `aarch64` and `amd64`. Home Assistant builds the image on the device, so nothing needs to be published.
-1. Copy `config.json`, `Dockerfile`, `run.sh`, `go.mod`, `go.sum` and all `*.go` files to `/addons/prayertime-ha`
-2. In Home Assistant, check for updates in the app store, then install or update PrayerTime HA
+## Install
+Add `https://github.com/ruqqq/homeassistant-repository` as a repository in the Home Assistant app store, then install PrayerTime HA. Supports `aarch64` and `amd64`.
 
+## Developer
 ### Test build
 Run `make.sh` (needs Docker).
 
-When you change the code, bump `version` in `config.json` so Home Assistant offers the update.
+### Release
+1. Bump `version` in `config.json` and push to `master`. GitHub Actions publishes `ghcr.io/ruqqq/prayertime-ha`.
+2. Once the workflow passes, copy `config.json` to `prayertime-ha/` in [homeassistant-repository](https://github.com/ruqqq/homeassistant-repository) and push.

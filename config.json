@@ -4,6 +4,7 @@
   "slug": "prayertime-ha",
   "description": "Emits HA event ('prayertime') on prayer time and on configurable reminder offset",
   "arch": ["aarch64", "amd64"],
+  "image": "ghcr.io/ruqqq/prayertime-ha",
   "startup": "application",
   "boot": "auto",
   "host_network": true,
